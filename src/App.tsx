@@ -1,5 +1,9 @@
 function App() {
-  return <div>tinye</div>
+  return (
+    <div>
+      tinye
+    </div>
+  );
 }
 
-export default App
+export default App;
