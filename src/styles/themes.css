@@ -1,0 +1,26 @@
+:root {
+  /* Базовые цвета */
+  --color-bg-primary: rgb(255, 255, 255);
+  --color-bg-secondary: rgb(245, 245, 245);
+
+  /* Цвета текста */
+  --color-text-primary: rgb(26, 26, 26);
+
+  /* Границы */
+  --color-border: rgb(208, 208, 208);
+
+  /* Переходы */
+  --transition-fast: 0.2s ease;
+}
+
+[data-theme='dark'] {
+  /* Базовые цвета */
+  --color-bg-primary: rgb(26, 26, 26);
+  --color-bg-secondary: rgb(37, 37, 37);
+
+  /* Цвета текста */
+  --color-text-primary: rgb(240, 240, 240);
+
+  /* Границы */
+  --color-border: rgb(64, 64, 64);
+}

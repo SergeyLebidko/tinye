@@ -34,6 +34,7 @@ const Editor: FC<Props> = ({ className }) => {
     });
 
     viewRef.current = view;
+    view.focus();
 
     return () => {
       view.destroy();

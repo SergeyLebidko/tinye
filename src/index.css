@@ -1,7 +1,14 @@
+@import './styles/themes.css';
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 body {
