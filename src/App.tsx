@@ -8,9 +8,7 @@ function App() {
         Панель инструментов
       </div>
       <div className={styles.editorZone}>
-        <div className={styles.editorColumn}>
-          <Editor />
-        </div>
+        <Editor className={styles.editorContainer} />
       </div>
     </div>
   );

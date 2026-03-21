@@ -1,12 +1,17 @@
-import { useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 import { EditorState, type Plugin } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
 import { keymap } from 'prosemirror-keymap';
 import { baseKeymap, splitBlock } from 'prosemirror-commands';
 import { schema } from './schema';
 import styles from './Editor.module.scss';
+import classNames from 'classnames';
 
-const Editor = () => {
+type Props = {
+  className?: string;
+}
+
+const Editor: FC<Props> = ({ className }) => {
   const editorRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
 
@@ -36,7 +41,10 @@ const Editor = () => {
   }, []);
 
   return (
-    <div className={styles.editorContainer} ref={editorRef} />
+    <div
+      className={classNames(styles.editorContainer, className)}
+      ref={editorRef}
+    />
   );
 };
 
