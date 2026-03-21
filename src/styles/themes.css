@@ -2,6 +2,7 @@
   /* Базовые цвета */
   --color-bg-primary: rgb(255, 255, 255);
   --color-bg-secondary: rgb(245, 245, 245);
+  --color-bg-hover: rgb(225, 225, 225);
 
   /* Цвета текста */
   --color-text-primary: rgb(26, 26, 26);
@@ -10,13 +11,14 @@
   --color-border: rgb(208, 208, 208);
 
   /* Переходы */
-  --transition-fast: 0.2s ease;
+  --transition-fast: 300ms ease;
 }
 
 [data-theme='dark'] {
   /* Базовые цвета */
   --color-bg-primary: rgb(26, 26, 26);
   --color-bg-secondary: rgb(37, 37, 37);
+  --color-bg-hover: rgb(60, 60, 60);
 
   /* Цвета текста */
   --color-text-primary: rgb(240, 240, 240);

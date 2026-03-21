@@ -1,17 +1,11 @@
-import Editor from './Editor/Editor';
-import { useTheme } from './contexts/ThemeContext';
+import Editor from './components/Editor/Editor';
+import Toolbar from './components/Toolbar/Toolbar';
 import styles from './App.module.scss';
 
 function App() {
-  const { theme, toggleTheme } = useTheme();
-
   return (
     <div className={styles.appContainer}>
-      <div className={styles.toolbar}>
-        <button onClick={toggleTheme}>
-          {theme === 'light' ? '🌙' : '☀️'}
-        </button>
-      </div>
+      <Toolbar />
       <div className={styles.editorZone}>
         <Editor className={styles.editorColumn} />
       </div>
