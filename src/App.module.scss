@@ -1,0 +1,29 @@
+.appContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  .toolbar {
+    height: 70px;
+    border-bottom: 1px solid rgb(50, 50, 50);
+  }
+
+  .editorZone {
+    padding: 20px 0 0 0;
+    
+    display: grid;
+    grid-template-columns: 1fr minmax(0px, 800px) 1fr;
+    grid-template-rows: 1fr;
+    
+    height: calc(100% - 70px);
+    
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .editorColumn {
+    grid-column: 2;
+  }
+}

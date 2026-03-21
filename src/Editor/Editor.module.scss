@@ -1,0 +1,8 @@
+.editorContainer {
+  border: 1px solid gray;
+
+  :global(.ProseMirror) {
+    min-height: 100%;
+    outline: none;
+  }
+}
