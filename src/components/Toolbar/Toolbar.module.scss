@@ -10,6 +10,10 @@
   background-color: var(--color-bg-secondary);
 
   .themeButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     width: 28px;
     height: 28px;
     border-radius: 6px;
@@ -21,6 +25,7 @@
     outline: none;
 
     cursor: pointer;
+    color: var(--color-text-primary);
 
     &:hover {
       background-color: var(--color-bg-hover);

@@ -1,4 +1,6 @@
 import { useTheme } from '../../contexts/ThemeContext';
+import MoonIcon from '../Icons/MoonIcon';
+import SunIcon from '../Icons/SunIcon';
 import styles from './Toolbar.module.scss';
 
 function Toolbar() {
@@ -7,7 +9,7 @@ function Toolbar() {
   return (
     <div className={styles.toolbar}>
       <button className={styles.themeButton} onClick={toggleTheme}>
-        {theme === 'light' ? '🌙' : '☀️'}
+        {theme === 'light' ? <MoonIcon /> : <SunIcon />}
       </button>
     </div>
   );
