@@ -31,6 +31,12 @@ const Editor: FC<Props> = ({ className }) => {
 
     const view = new EditorView(editorRef.current, {
       state,
+      dispatchTransaction(transaction) {
+        if (!viewRef.current) return;
+
+        const newState = viewRef.current.state.apply(transaction);
+        viewRef.current.updateState(newState);
+      },
     });
 
     viewRef.current = view;

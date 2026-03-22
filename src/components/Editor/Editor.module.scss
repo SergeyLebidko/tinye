@@ -1,6 +1,9 @@
 .editorContainer {
+  display: flex;
+  flex-direction: column;
+
   :global(.ProseMirror) {
-    min-height: 100%;
+    flex: 1;
     outline: none;
     color: var(--color-text-primary);
 
