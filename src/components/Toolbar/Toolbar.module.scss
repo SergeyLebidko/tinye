@@ -9,26 +9,14 @@
   border-bottom: 1px solid var(--color-border);
   background-color: var(--color-bg-secondary);
 
-  .themeButton {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+  .menuButton {
     width: 28px;
-    height: 28px;
-    border-radius: 6px;
+    padding: 0;
+  }
 
+  .themeButton {
+    width: 28px;
     margin-left: auto;
-
-    background-color: transparent;
-    border: none;
-    outline: none;
-
-    cursor: pointer;
-    color: var(--color-text-primary);
-
-    &:hover {
-      background-color: var(--color-bg-hover);
-    }
+    padding: 0;
   }
 }
