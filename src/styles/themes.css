@@ -6,6 +6,7 @@
 
   /* Цвета текста */
   --color-text-primary: rgb(26, 26, 26);
+  --color-text-placeholder: rgb(160, 160, 160);
 
   /* Границы */
   --color-border: rgb(208, 208, 208);
@@ -22,6 +23,7 @@
 
   /* Цвета текста */
   --color-text-primary: rgb(240, 240, 240);
+  --color-text-placeholder: rgb(110, 110, 110);
 
   /* Границы */
   --color-border: rgb(64, 64, 64);
