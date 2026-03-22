@@ -1,9 +1,11 @@
 .editorContainer {
-  min-height: 100%;
-
   :global(.ProseMirror) {
     min-height: 100%;
     outline: none;
     color: var(--color-text-primary);
+
+    p {
+      margin: 8px 0;
+    }
   }
 }

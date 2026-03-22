@@ -16,32 +16,10 @@
     grid-template-columns: minmax(20px, 1fr) minmax(0px, 800px) minmax(20px, 1fr);
     grid-template-rows: 1fr;
 
-    flex-grow: 1;
-    flex-shrink: 1;
+    flex: 1;
 
     overflow-y: auto;
     overflow-x: hidden;
-
-    // Стили полосы прокрутки
-    scrollbar-color: var(--color-border) var(--color-bg-primary);
-    scrollbar-width: thin;
-
-    &::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    &::-webkit-scrollbar-track {
-      background: var(--color-bg-primary);
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background: var(--color-border);
-      border-radius: 4px;
-
-      &:hover {
-        background: var(--color-bg-hover);
-      }
-    }
   }
 
   .editorColumn {

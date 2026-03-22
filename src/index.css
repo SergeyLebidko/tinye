@@ -14,3 +14,27 @@
 body {
   font-family: system-ui, sans-serif;
 }
+
+/* Глобальные стили полосы прокрутки */
+* {
+  scrollbar-color: var(--color-border) var(--color-bg-primary);
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bg-hover);
+}
