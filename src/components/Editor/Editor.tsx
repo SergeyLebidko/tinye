@@ -1,11 +1,12 @@
-import { type FC, useEffect, useRef } from 'react';
+import classNames from 'classnames';
+import { baseKeymap, splitBlock } from 'prosemirror-commands';
+import { keymap } from 'prosemirror-keymap';
 import { EditorState, type Plugin } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
-import { keymap } from 'prosemirror-keymap';
-import { baseKeymap, splitBlock } from 'prosemirror-commands';
-import { schema } from './schema';
+import { type FC, useEffect, useRef } from 'react';
+
 import styles from './Editor.module.scss';
-import classNames from 'classnames';
+import { schema } from './schema';
 
 type Props = {
   className?: string;

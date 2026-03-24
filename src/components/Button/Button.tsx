@@ -1,5 +1,6 @@
-import { type FC, type ReactNode } from 'react';
 import classNames from 'classnames';
+import { type FC, type ReactNode } from 'react';
+
 import styles from './Button.module.scss';
 
 type Props = {

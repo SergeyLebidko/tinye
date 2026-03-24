@@ -1,5 +1,6 @@
-import { type FC } from 'react';
 import classNames from 'classnames';
+import { type FC } from 'react';
+
 import Editor from '../Editor/Editor';
 import Title from '../Title/Title';
 import styles from './Document.module.scss';

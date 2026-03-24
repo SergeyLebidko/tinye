@@ -1,11 +1,12 @@
-import { type FC } from 'react';
 import classNames from 'classnames';
+import { type FC } from 'react';
+
 import { useTheme } from '../../contexts/ThemeContext';
+import Button from '../Button/Button';
+import LogoIcon from '../Icons/LogoIcon';
 import MoonIcon from '../Icons/MoonIcon';
 import SunIcon from '../Icons/SunIcon';
-import Button from '../Button/Button';
 import styles from './Toolbar.module.scss';
-import LogoIcon from '../Icons/LogoIcon';
 
 type Props = {
   className?: string;

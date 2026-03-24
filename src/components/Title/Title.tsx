@@ -1,5 +1,6 @@
-import { type FC, type ClipboardEvent, type KeyboardEvent, type FormEvent } from 'react';
 import classNames from 'classnames';
+import { type ClipboardEvent, type FC, type FormEvent,type KeyboardEvent } from 'react';
+
 import styles from './Title.module.scss';
 
 type Props = {
