@@ -11,6 +11,10 @@
   /* Границы */
   --color-border: rgb(208, 208, 208);
 
+  /* Границы (скругления) */
+  --radius-small: 6px;
+  --radius-medium: 16px;
+
   /* Переходы */
   --transition-fast: 300ms ease;
 }

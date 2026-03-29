@@ -16,7 +16,7 @@
   height: 40px;
   min-width: 300px;
 
-  border-radius: 16px;
+  border-radius: var(--radius-medium);
   border: 1px solid var(--color-border);
   background-color: var(--color-bg-secondary);
 

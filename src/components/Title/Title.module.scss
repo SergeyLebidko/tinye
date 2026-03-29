@@ -9,11 +9,6 @@
   font-weight: 600;
   color: var(--color-text-primary);
   
-  &:focus {
-    outline: none;
-    border: none;
-  }
-
   &:empty::before {
     content: 'Название документа...';
     color: var(--color-text-placeholder);
