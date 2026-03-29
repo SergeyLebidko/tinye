@@ -5,6 +5,7 @@ import { EditorState, type Plugin } from 'prosemirror-state';
 import { EditorView } from 'prosemirror-view';
 import { type FC, useEffect, useRef } from 'react';
 
+import { useStore } from '../../stores/useStore';
 import styles from './Editor.module.scss';
 import { schema } from './schema';
 
@@ -15,6 +16,7 @@ type Props = {
 const Editor: FC<Props> = ({ className }) => {
   const editorRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
+  const { documentStore } = useStore();
 
   useEffect(() => {
     if (!editorRef.current) return;
@@ -37,14 +39,20 @@ const Editor: FC<Props> = ({ className }) => {
 
         const newState = viewRef.current.state.apply(transaction);
         viewRef.current.updateState(newState);
+        documentStore.setState(newState);
+        documentStore.setSelection(newState.selection);
       },
     });
 
     viewRef.current = view;
+    documentStore.setView(view);
+    documentStore.setState(state);
+    documentStore.setSelection(state.selection);
     view.focus();
 
     return () => {
       view.destroy();
+      documentStore.clearEditorData();
     };
   }, []);
 

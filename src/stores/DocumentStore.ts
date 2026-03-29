@@ -1,8 +1,13 @@
 import { makeAutoObservable } from 'mobx';
+import type { EditorState, Selection } from 'prosemirror-state';
+import type { EditorView } from 'prosemirror-view';
 
 class DocumentStore {
   title = '';
   documentId = '';
+  view: EditorView | null = null;
+  state: EditorState | null = null;
+  selection: Selection | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -14,6 +19,24 @@ class DocumentStore {
 
   setDocumentId(id: string) {
     this.documentId = id;
+  }
+
+  setView(view: EditorView | null) {
+    this.view = view;
+  }
+
+  setState(state: EditorState | null) {
+    this.state = state;
+  }
+
+  setSelection(selection: Selection | null) {
+    this.selection = selection;
+  }
+
+  clearEditorData() {
+    this.view = null;
+    this.state = null;
+    this.selection = null;
   }
 }
 
