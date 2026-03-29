@@ -3,10 +3,21 @@
   align-items: center;
   justify-content: flex-start;
 
+  position: fixed;
+  top: 10px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 1;
+
   padding: 6px;
 
   height: 40px;
-  border-bottom: 1px solid var(--color-border);
+  min-width: 300px;
+
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
   background-color: var(--color-bg-secondary);
 
   .menuButton {

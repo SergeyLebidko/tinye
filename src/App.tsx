@@ -4,12 +4,12 @@ import Toolbar from './components/Toolbar/Toolbar';
 
 function App() {
   return (
-    <div className={styles.appContainer}>
+    <>
       <Toolbar />
-      <div className={styles.editorZone}>
+      <div className={styles.appContainer}>
         <Document />
       </div>
-    </div>
+    </>
   );
 }
 
