@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { computed,makeAutoObservable } from 'mobx';
 import type { EditorState, Selection } from 'prosemirror-state';
 import type { EditorView } from 'prosemirror-view';
 
@@ -10,7 +10,15 @@ class DocumentStore {
   selection: Selection | null = null;
 
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this, {
+      charCount: computed,
+    });
+  }
+
+  get charCount(): number {
+    if (!this.state) return 0;
+    const text = this.state.doc.textContent;
+    return text.length;
   }
 
   setTitle(title: string) {

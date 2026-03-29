@@ -1,7 +1,9 @@
 import classNames from 'classnames';
+import { observer } from 'mobx-react-lite';
 import { type FC } from 'react';
 
 import { useTheme } from '../../contexts/ThemeContext';
+import { useStore } from '../../stores/useStore';
 import Button from '../Button/Button';
 import LogoIcon from '../Icons/LogoIcon';
 import MoonIcon from '../Icons/MoonIcon';
@@ -12,8 +14,9 @@ type Props = {
   className?: string;
 };
 
-const Toolbar: FC<Props> = ({ className }) => {
+const Toolbar: FC<Props> = observer(({ className }) => {
   const { theme, toggleTheme } = useTheme();
+  const { documentStore } = useStore();
 
   return (
     <div className={classNames(styles.toolbar, className)}>
@@ -21,6 +24,7 @@ const Toolbar: FC<Props> = ({ className }) => {
         className={styles.menuButton}
         icon={<LogoIcon />}
       />
+      <span>Символов: {documentStore.charCount}</span>
       <Button
         onClick={toggleTheme}
         className={styles.themeButton}
@@ -28,6 +32,6 @@ const Toolbar: FC<Props> = ({ className }) => {
       />
     </div>
   );
-};
+});
 
 export default Toolbar;
