@@ -24,7 +24,7 @@ const Toolbar: FC<Props> = observer(({ className }) => {
         className={styles.menuButton}
         icon={<LogoIcon />}
       />
-      <span className={styles.charCount}>Символов: {documentStore.charCount}</span>
+      <span className={styles.charCount}>Символов: {documentStore.charCount} Слов: {documentStore.wordCount}</span>
       <Button
         onClick={toggleTheme}
         className={styles.themeButton}

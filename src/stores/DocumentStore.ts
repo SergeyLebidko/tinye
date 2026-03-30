@@ -12,6 +12,7 @@ class DocumentStore {
   constructor() {
     makeAutoObservable(this, {
       charCount: computed,
+      wordCount: computed,
     });
   }
 
@@ -19,6 +20,13 @@ class DocumentStore {
     if (!this.state) return 0;
     const text = this.state.doc.textContent;
     return text.length;
+  }
+
+  get wordCount(): number {
+    if (!this.state) return 0;
+    const text = this.state.doc.textContent;
+    const words = text.match(/[a-zA-Zа-яА-ЯёЁ0-9]+/g);
+    return words ? words.length : 0;
   }
 
   setTitle(title: string) {
