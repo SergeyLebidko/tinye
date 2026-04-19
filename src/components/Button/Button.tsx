@@ -5,7 +5,7 @@ import styles from './Button.module.scss';
 
 type Props = {
   className?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   onMouseDown?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   icon?: ReactNode;
   text?: string;
