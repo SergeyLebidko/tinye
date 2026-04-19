@@ -2,5 +2,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
+}
+
+.noPadding {
+  padding: 0;
+}
+
+.secondaryColor {
+  color: var(--color-text-secondary);
+}
+
+.primaryColor {
+  color: var(--color-text-primary);
 }
