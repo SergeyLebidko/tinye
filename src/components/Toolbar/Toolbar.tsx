@@ -28,7 +28,9 @@ const Toolbar: FC<Props> = observer(({ className }) => {
         className={styles.menuButton}
         icon={<LogoIcon />}
       />
-      {selection?.empty ? <TextStat /> : <SelectionMenu />}
+      <div className={styles.content}>
+        {selection?.empty ? <TextStat /> : <SelectionMenu />}
+      </div>
       <Button
         onClick={toggleTheme}
         className={styles.themeButton}
