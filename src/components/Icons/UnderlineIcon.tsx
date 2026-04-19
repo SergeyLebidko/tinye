@@ -1,4 +1,11 @@
-const UnderlineIcon = () => {
+import classNames from 'classnames';
+import { type FC } from 'react';
+
+type Props = {
+  className?: string;
+};
+
+const UnderlineIcon: FC<Props> = ({ className }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,7 +17,7 @@ const UnderlineIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="icon icon-tabler icons-tabler-outline icon-tabler-underline"
+      className={classNames('icon icon-tabler icons-tabler-outline icon-tabler-underline', className)}
     >
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M7 5v5a5 5 0 0 0 10 0v-5" />

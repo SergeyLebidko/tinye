@@ -1,4 +1,11 @@
-const ItalicIcon = () => {
+import classNames from 'classnames';
+import { type FC } from 'react';
+
+type Props = {
+  className?: string;
+};
+
+const ItalicIcon: FC<Props> = ({ className }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,7 +17,7 @@ const ItalicIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="icon icon-tabler icons-tabler-outline icon-tabler-italic"
+      className={classNames('icon icon-tabler icons-tabler-outline icon-tabler-italic', className)}
     >
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M11 5l6 0" />

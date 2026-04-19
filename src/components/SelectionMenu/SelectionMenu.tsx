@@ -1,4 +1,6 @@
+import classNames from 'classnames';
 import { toggleMark } from 'prosemirror-commands';
+import { type FC } from 'react';
 
 import { useStore } from '../../stores/useStore';
 import Button from '../Button/Button';
@@ -8,7 +10,11 @@ import StrikethroughIcon from '../Icons/StrikethroughIcon';
 import UnderlineIcon from '../Icons/UnderlineIcon';
 import styles from './SelectionMenu.module.scss';
 
-const SelectionMenu = () => {
+type Props = {
+  className?: string;
+};
+
+const SelectionMenu: FC<Props> = ({ className }) => {
   const { documentStore } = useStore();
 
   const handleToggleMark = (markType: string) => {
@@ -31,7 +37,7 @@ const SelectionMenu = () => {
   };
 
   return (
-    <div className={styles.selectionMenuContainer}>
+    <div className={classNames(styles.selectionMenuContainer, className)}>
       <Button icon={<BoldIcon />} onMouseDown={handleMouseDown('strong')} />
       <Button icon={<ItalicIcon />} onMouseDown={handleMouseDown('em')} />
       <Button icon={<UnderlineIcon />} onMouseDown={handleMouseDown('underline')} />

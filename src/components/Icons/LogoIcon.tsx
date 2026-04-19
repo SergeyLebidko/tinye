@@ -1,4 +1,11 @@
-const LogoIcon = () => {
+import classNames from 'classnames';
+import { type FC } from 'react';
+
+type Props = {
+  className?: string;
+};
+
+const LogoIcon: FC<Props> = ({ className }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,7 +17,7 @@ const LogoIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="icon icon-tabler icons-tabler-outline icon-tabler-square-rounded-letter-t"
+      className={classNames('icon icon-tabler icons-tabler-outline icon-tabler-square-rounded-letter-t', className)}
     >
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M10 8h4" />

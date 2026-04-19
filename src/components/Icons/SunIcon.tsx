@@ -1,4 +1,11 @@
-const SunIcon = () => {
+import classNames from 'classnames';
+import { type FC } from 'react';
+
+type Props = {
+  className?: string;
+};
+
+const SunIcon: FC<Props> = ({ className }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -10,7 +17,7 @@ const SunIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="icon icon-tabler icons-tabler-outline icon-tabler-sun"
+      className={classNames('icon icon-tabler icons-tabler-outline icon-tabler-sun', className)}
     >
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
