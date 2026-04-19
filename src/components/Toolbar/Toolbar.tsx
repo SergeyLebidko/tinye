@@ -3,10 +3,12 @@ import { observer } from 'mobx-react-lite';
 import { type FC } from 'react';
 
 import { useTheme } from '../../contexts/ThemeContext';
+import { useStore } from '../../stores/useStore';
 import Button from '../Button/Button';
 import LogoIcon from '../Icons/LogoIcon';
 import MoonIcon from '../Icons/MoonIcon';
 import SunIcon from '../Icons/SunIcon';
+import SelectionMenu from '../SelectionMenu/SelectionMenu';
 import TextStat from '../TextStat/TextStat';
 import styles from './Toolbar.module.scss';
 
@@ -16,6 +18,9 @@ type Props = {
 
 const Toolbar: FC<Props> = observer(({ className }) => {
   const { theme, toggleTheme } = useTheme();
+  const { documentStore } = useStore();
+
+  const selection = documentStore.selection;
 
   return (
     <div className={classNames(styles.toolbar, className)}>
@@ -23,7 +28,7 @@ const Toolbar: FC<Props> = observer(({ className }) => {
         className={styles.menuButton}
         icon={<LogoIcon />}
       />
-      <TextStat />
+      {selection?.empty ? <TextStat /> : <SelectionMenu />}
       <Button
         onClick={toggleTheme}
         className={styles.themeButton}
