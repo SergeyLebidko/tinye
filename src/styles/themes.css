@@ -18,6 +18,9 @@
 
   /* Переходы */
   --transition-fast: 300ms ease;
+
+  /* Тултип */
+  --color-tooltip-shadow: rgba(0, 0, 0, 0.15);
 }
 
 [data-theme='dark'] {
@@ -33,4 +36,7 @@
 
   /* Границы */
   --color-border: rgb(64, 64, 64);
+
+  /* Тултип */
+  --color-tooltip-shadow: rgba(0, 0, 0, 0.4);
 }

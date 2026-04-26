@@ -1,29 +1,28 @@
 import classNames from 'classnames';
-import { type FC, type ReactNode } from 'react';
+import { forwardRef, type ReactNode } from 'react';
 
 import styles from './Button.module.scss';
 
 type Props = {
-  className?: string;
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  onMouseDown?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   icon?: ReactNode;
   text?: string;
-};
+} & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
-const Button: FC<Props> = ({ className, onClick, onMouseDown, icon, text }) => {
-  const hasIconAndText = icon && text;
+const Button = forwardRef<HTMLButtonElement, Props>(
+  ({ className, icon, text, ...rest }, ref) => {
+    const hasIconAndText = icon && text;
 
-  return (
-    <button
-      className={classNames(styles.button, hasIconAndText ? styles.withIconAndText : undefined, className)}
-      onClick={onClick}
-      onMouseDown={onMouseDown}
-    >
-      {icon}
-      {text}
-    </button>
-  );
-};
+    return (
+      <button
+        ref={ref}
+        className={classNames(styles.button, hasIconAndText ? styles.withIconAndText : undefined, className)}
+        {...rest}
+      >
+        {icon}
+        {text}
+      </button>
+    );
+  },
+);
 
 export default Button;
