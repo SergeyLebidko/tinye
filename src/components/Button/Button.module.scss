@@ -24,3 +24,16 @@
     gap: 6px;
   }
 }
+
+.tooltipTrigger {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  width: 100%;
+  height: 100%;
+
+  &.withIconAndText {
+    gap: 6px;
+  }
+}

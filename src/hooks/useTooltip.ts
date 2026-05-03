@@ -30,7 +30,7 @@ const useTooltip = (options: UseTooltipOptions = {}) => {
   const { placement, offset: offsetValue, delay, disabled } = { ...defaultOptions, ...options };
   const [isOpen, setIsOpen] = useState(false);
 
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs: floating, floatingStyles, context } = useFloating({
     placement,
     open: isOpen,
     onOpenChange: setIsOpen,
@@ -53,8 +53,8 @@ const useTooltip = (options: UseTooltipOptions = {}) => {
   ]);
 
   return {
-    triggerRef: refs.setReference,
-    floatingRef: refs.setFloating,
+    triggerRef: floating.setReference,
+    floatingRef: floating.setFloating,
     floatingStyles,
     isOpen,
     setIsOpen,
