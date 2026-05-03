@@ -18,13 +18,18 @@ type ButtonProps = ButtonWithoutTooltipProps & {
   tooltip?: string;
 };
 
-const ButtonWithoutTooltip = forwardRef<HTMLButtonElement, ButtonWithoutTooltipProps>(({ className, icon, text, ...rest }, ref) => {
+const ButtonWithoutTooltip = forwardRef<HTMLButtonElement, ButtonWithoutTooltipProps>(({ className, icon, text, disabled, ...rest }, ref) => {
   const hasIconAndText = icon && text;
 
   return (
     <button
       ref={ref}
-      className={classNames(styles.button, hasIconAndText ? styles.withIconAndText : undefined, className)}
+      className={classNames(
+        styles.button,
+        disabled && styles.disabled,
+        hasIconAndText ? styles.withIconAndText : undefined,
+        className,
+      )}
       {...rest}
     >
       {icon}
@@ -34,7 +39,7 @@ const ButtonWithoutTooltip = forwardRef<HTMLButtonElement, ButtonWithoutTooltipP
 });
 
 
-const ButtonWithTooltip = forwardRef<HTMLButtonElement, ButtonWithTooltipProps>(({ tooltip, className, icon, text, ...rest }, ref) => {
+const ButtonWithTooltip = forwardRef<HTMLButtonElement, ButtonWithTooltipProps>(({ tooltip, className, icon, text, disabled, ...rest }, ref) => {
   const {
     triggerRef,
     floatingRef,
@@ -49,7 +54,11 @@ const ButtonWithTooltip = forwardRef<HTMLButtonElement, ButtonWithTooltipProps>(
     <>
       <button
         ref={ref}
-        className={classNames(styles.button, className)}
+        className={classNames(
+          styles.button,
+          disabled && styles.disabled,
+          className,
+        )}
         {...rest}
       >
         <span
@@ -74,12 +83,28 @@ const ButtonWithTooltip = forwardRef<HTMLButtonElement, ButtonWithTooltipProps>(
 });
 
 
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ tooltip, ...rest }, ref) => {
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ tooltip, onMouseDown, onClick, disabled, ...rest }, ref) => {
+  const handleMouseDown = disabled
+    ? (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    : onMouseDown;
+
+  const handleClick = disabled
+    ? (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    : onClick;
+
+  const props = { onMouseDown: handleMouseDown, onClick: handleClick, disabled, ...rest };
+
   if (tooltip) {
-    return <ButtonWithTooltip ref={ref} tooltip={tooltip} {...rest} />;
+    return <ButtonWithTooltip ref={ref} tooltip={tooltip} {...props} />;
   }
 
-  return <ButtonWithoutTooltip ref={ref} {...rest} />;
+  return <ButtonWithoutTooltip ref={ref} {...props} />;
 });
 
 export default Button;

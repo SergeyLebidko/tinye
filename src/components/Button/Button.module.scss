@@ -23,6 +23,11 @@
   &.withIconAndText {
     gap: 6px;
   }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
 }
 
 .tooltipTrigger {

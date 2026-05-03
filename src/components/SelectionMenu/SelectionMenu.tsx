@@ -1,11 +1,13 @@
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
 import { toggleMark } from 'prosemirror-commands';
+import { TextSelection } from 'prosemirror-state';
 import { type FC } from 'react';
 
 import { useStore } from '../../stores/useStore';
 import Button from '../Button/Button';
 import BoldIcon from '../Icons/BoldIcon';
+import ClearFormatIcon from '../Icons/ClearFormatIcon';
 import ItalicIcon from '../Icons/ItalicIcon';
 import StrikethroughIcon from '../Icons/StrikethroughIcon';
 import UnderlineIcon from '../Icons/UnderlineIcon';
@@ -27,6 +29,28 @@ const SelectionMenu: FC<Props> = observer(({ className }) => {
     if (!markSchema) return;
 
     toggleMark(markSchema)(state, dispatch);
+  };
+
+  const handleClearFormatting = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    if (!hasAnyMark()) return;
+
+    const { view } = documentStore;
+    if (!view) return;
+
+    const { state, dispatch } = view;
+    const { from, to } = state.selection;
+
+    let tr = state.tr;
+
+    Object.keys(state.schema.marks).forEach((markName) => {
+      const markType = state.schema.marks[markName];
+      tr = tr.removeMark(from, to, markType);
+    });
+
+    tr = tr.setSelection(TextSelection.create(tr.doc, to));
+
+    dispatch(tr);
   };
 
   const handleMouseDown = (markType: string) => (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -60,6 +84,10 @@ const SelectionMenu: FC<Props> = observer(({ className }) => {
     return hasMark;
   };
 
+  const hasAnyMark = () => {
+    return isMarkActive('strong') || isMarkActive('em') || isMarkActive('underline') || isMarkActive('strike');
+  };
+
   return (
     <div className={classNames(styles.selectionMenuContainer, className)}>
       <Button
@@ -88,6 +116,14 @@ const SelectionMenu: FC<Props> = observer(({ className }) => {
         icon={<StrikethroughIcon className={classNames(styles.secondaryColor, isMarkActive('strike') && styles.primaryColor)} />}
         onMouseDown={handleMouseDown('strike')}
         tooltip="Зачёркнутый"
+      />
+
+      <Button
+        className={styles.noPadding}
+        disabled={!hasAnyMark()}
+        icon={<ClearFormatIcon className={styles.secondaryColor} />}
+        onMouseDown={handleClearFormatting}
+        tooltip="Очистить форматирование"
       />
     </div>
   );
