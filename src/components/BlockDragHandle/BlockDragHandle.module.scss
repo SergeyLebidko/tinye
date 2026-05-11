@@ -1,0 +1,32 @@
+.dragHandle {
+  position: absolute;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-small);
+
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  cursor: grab;
+
+  &:hover {
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-hover);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}

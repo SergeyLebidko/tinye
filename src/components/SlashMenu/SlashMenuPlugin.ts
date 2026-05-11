@@ -24,8 +24,11 @@ const CLOSE_AFTER_EMPTY_QUERY_LENGTH = 3;
 export type SlashCommand = (typeof HEADING_COMMANDS)[number];
 
 export function getFilteredCommands(query: string): readonly SlashCommand[] {
-  if (!query) return HEADING_COMMANDS;
+  if (!query) {
+    return HEADING_COMMANDS;
+  }
   const lower = query.toLowerCase();
+
   return HEADING_COMMANDS.filter(
     (cmd) => cmd.label.toLowerCase().includes(lower),
   );

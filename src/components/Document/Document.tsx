@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { type FC, useMemo } from 'react';
 
 import { useStore } from '../../stores/useStore';
+import BlockDragLayer from '../BlockDragLayer/BlockDragLayer';
 import Editor from '../Editor/Editor';
 import SlashMenu from '../SlashMenu/SlashMenu';
 import { slashMenuPlugin, slashMenuPluginKey } from '../SlashMenu/SlashMenuPlugin';
@@ -22,7 +23,9 @@ const Document: FC<Props> = observer(({ className }) => {
     <>
       <div className={classNames(styles.documentContainer, className)} >
         <Title />
-        <Editor className={styles.editorContainer} plugins={editorPlugins} />
+        <BlockDragLayer>
+          <Editor className={styles.editorContainer} plugins={editorPlugins} />
+        </BlockDragLayer>
       </div>
       {slashMenuState && <SlashMenu state={slashMenuState} />}
     </>

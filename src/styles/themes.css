@@ -12,6 +12,9 @@
   /* Границы */
   --color-border: rgb(208, 208, 208);
 
+  /* Акцент */
+  --color-accent: rgb(35, 131, 226);
+
   /* Границы (скругления) */
   --radius-small: 6px;
   --radius-medium: 16px;
@@ -36,6 +39,9 @@
 
   /* Границы */
   --color-border: rgb(64, 64, 64);
+
+  /* Акцент */
+  --color-accent: rgb(82, 156, 233);
 
   /* Тултип */
   --color-tooltip-shadow: rgba(0, 0, 0, 0.4);
