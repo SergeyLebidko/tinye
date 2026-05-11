@@ -3,13 +3,21 @@ import Document from './components/Document/Document';
 import Toolbar from './components/Toolbar/Toolbar';
 import { StoreProvider } from './stores/StoreProvider';
 
-function App() {
+const AppContent = () => {
   return (
-    <StoreProvider>
+    <>
       <Toolbar />
       <div className={styles.appContainer}>
         <Document />
       </div>
+    </>
+  );
+};
+
+function App() {
+  return (
+    <StoreProvider>
+      <AppContent />
     </StoreProvider>
   );
 }

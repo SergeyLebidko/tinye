@@ -1,8 +1,8 @@
 import classNames from 'classnames';
 import { forwardRef, type ReactNode } from 'react';
 
-import useTooltip from '../../hooks/useTooltip';
 import Tooltip from '../Tooltip/Tooltip';
+import useTooltip from '../Tooltip/useTooltip';
 import styles from './Button.module.scss';
 
 type ButtonWithoutTooltipProps = {

@@ -1,7 +1,11 @@
 import classNames from 'classnames';
-import { type FC } from 'react';
+import { observer } from 'mobx-react-lite';
+import { type FC, useMemo } from 'react';
 
+import { useStore } from '../../stores/useStore';
 import Editor from '../Editor/Editor';
+import SlashMenu from '../SlashMenu/SlashMenu';
+import { slashMenuPlugin, slashMenuPluginKey } from '../SlashMenu/SlashMenuPlugin';
 import Title from '../Title/Title';
 import styles from './Document.module.scss';
 
@@ -9,13 +13,20 @@ type Props = {
   className?: string;
 }
 
-const Document: FC<Props> = ({ className }) => {
+const Document: FC<Props> = observer(({ className }) => {
+  const { documentStore } = useStore();
+  const editorPlugins = useMemo(() => [slashMenuPlugin], []);
+  const slashMenuState = documentStore.state && slashMenuPluginKey.getState(documentStore.state);
+
   return (
-    <div className={classNames(styles.documentContainer, className)} >
-      <Title />
-      <Editor className={styles.editorContainer} />
-    </div>
+    <>
+      <div className={classNames(styles.documentContainer, className)} >
+        <Title />
+        <Editor className={styles.editorContainer} plugins={editorPlugins} />
+      </div>
+      {slashMenuState && <SlashMenu state={slashMenuState} />}
+    </>
   );
-};
+});
 
 export default Document;

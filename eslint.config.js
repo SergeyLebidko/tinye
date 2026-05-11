@@ -47,7 +47,7 @@ export default defineConfig([
       'semi': ['warn', 'always'],
       'quotes': ['warn', 'single'],
       'comma-dangle': ['warn', 'always-multiline'],
-      'indent': ['warn', 2],
+      'indent': ['warn', 2, { SwitchCase: 1 }],
       'no-trailing-spaces': 'warn',
       'no-multi-spaces': 'warn',
     },

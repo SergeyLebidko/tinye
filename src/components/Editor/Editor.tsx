@@ -11,9 +11,12 @@ import { schema } from './schema';
 
 type Props = {
   className?: string;
+  plugins?: readonly Plugin[];
 }
 
-const Editor: FC<Props> = ({ className }) => {
+const EMPTY_PLUGINS: readonly Plugin[] = [];
+
+const Editor: FC<Props> = ({ className, plugins = EMPTY_PLUGINS }) => {
   const editorRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
   const { documentStore } = useStore();
@@ -25,6 +28,7 @@ const Editor: FC<Props> = ({ className }) => {
       schema,
       doc: schema.node('doc', null, [schema.node('paragraph')]),
       plugins: [
+        ...plugins,
         keymap({
           Enter: splitBlock,
         }),
@@ -54,7 +58,7 @@ const Editor: FC<Props> = ({ className }) => {
       view.destroy();
       documentStore.clearEditorData();
     };
-  }, []);
+  }, [documentStore, plugins]);
 
   return (
     <div
